@@ -34,6 +34,11 @@ export async function POST(req: Request) {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      branding_settings: { display_name: "BrinqueTEAndo" },
+      payment_intent_data: {
+        description: "BrinqueTEAndo — Pedido",
+        statement_descriptor_suffix: "BRINQUE TEA",
+      },
       payment_method_types: ["card"],
       customer_creation: "always",
       billing_address_collection: "required",

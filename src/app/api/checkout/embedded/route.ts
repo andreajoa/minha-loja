@@ -97,6 +97,7 @@ export async function POST(req: Request) {
       ui_mode: "embedded_page",
       mode: "payment",
       locale: "pt-BR",
+      branding_settings: { display_name: "BrinqueTEAndo" },
       payment_method_types: ["card"],
       customer_creation: "always",
       ...(canRecover ? { customer_email: marketingEmail } : {}),
@@ -201,6 +202,8 @@ export async function POST(req: Request) {
         postPurchaseOfferClaimed: "false",
       },
       payment_intent_data: {
+        description: "BrinqueTEAndo — Pedido",
+        statement_descriptor_suffix: "BRINQUE TEA",
         metadata: {
           store: "brinqueteando",
           cart: cartMetadata,
